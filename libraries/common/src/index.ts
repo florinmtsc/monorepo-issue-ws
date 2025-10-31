@@ -1,0 +1,1 @@
+export const CommonLibraryImportTest = 'testing import intellisense to esm and commonjs'

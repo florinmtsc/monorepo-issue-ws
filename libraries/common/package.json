@@ -1,0 +1,39 @@
+{
+  "name": "@mymonorepo/common",
+  "private": true,
+  "version": "1.0.0",
+  "main": "./dist/cjs/index.js",
+  "type": "commonjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "types": {
+        "import": "./dist/esm/index.d.ts",
+        "require": "./dist/cjs/index.d.ts"
+      },
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "build": "rushx clean && rushx build:cjs && rushx build:esm",
+    "watch": "concurrently \"tsc -p tsconfig.cjs.json --watch\" \"tsc -p tsconfig.esm.json --watch\"",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:prod": "rushx clean && tsc -p tsconfig.cjs.json --sourceMap false --declarationMap false --removeComments --incremental false && tsc -p tsconfig.esm.json --sourceMap false --declarationMap false --removeComments --incremental false",
+    "clean": "rimraf dist && rushx clean-compiled",
+    "clean-compiled": "rimraf ./src/**/*.js ./src/**/*.js.map ./src/**/*.d.ts ./src/**/*.d.ts.map ./src/*.js ./src/*.js.map ./src/*.d.ts ./src/*.d.ts.map"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "rimraf": "~6.0.1"
+  },
+  "dependencies": {
+  },
+  "packageManager": "pnpm@9.15.4+sha512.b2dc20e2fc72b3e18848459b37359a32064663e5627a51e4c74b2c29dd8e8e0491483c3abb40789cfd578bf362fb6ba8261b05f0387d76792ed6e23ea3b1b6a0"
+}

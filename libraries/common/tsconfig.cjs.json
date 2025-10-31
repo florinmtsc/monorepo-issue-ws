@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "target": "ES2021",
+    "outDir": "./dist/cjs",
+    "moduleResolution": "node",
+    "declarationMap": true,
+    "noEmit": false,
+    "declaration": true
+  }
+}

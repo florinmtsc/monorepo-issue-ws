@@ -1,0 +1,56 @@
+{
+  "monorepo": true,
+  "root": "apps/main",
+  "sourceRoot": "apps/main/src",
+  "compilerOptions": {
+    "webpack": true,
+    "tsConfigPath": "apps/main/tsconfig.app.json"
+  },
+  "projects": {
+    "api-app-1": {
+      "type": "application",
+      "root": "apps/api-app-1",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-app-1/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api-app-1/tsconfig.app.json"
+      }
+    },
+    "api-app-2": {
+      "type": "application",
+      "root": "apps/api-app-2",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-app-2/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api-app-2/tsconfig.app.json"
+      }
+    },
+    "api-lib-1": {
+      "type": "library",
+      "root": "libs/api-lib-1",
+      "entryFile": "index",
+      "sourceRoot": "libs/api-lib-1/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/api-lib-1/tsconfig.lib.json"
+      }
+    },
+    "api-lib-2": {
+      "type": "library",
+      "root": "libs/api-lib-2",
+      "entryFile": "index",
+      "sourceRoot": "libs/api-lib-2/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/api-lib-2/tsconfig.lib.json"
+      }
+    },
+    "main": {
+      "type": "application",
+      "root": "apps/main",
+      "entryFile": "main",
+      "sourceRoot": "apps/main/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/main/tsconfig.app.json"
+      }
+    }
+  }
+}
